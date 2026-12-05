@@ -1,4 +1,4 @@
-﻿using System.Collections;
+using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -73,8 +73,14 @@ public class Weapon_RayGun : MonoBehaviour
                     Instantiate(smallBoomEffect, hitInfo.point + new Vector2(offsetP.x, offsetP.y), Quaternion.identity);
                 }
             }
-            //注意！
-            //这里默认一定会碰撞到物体！没有写激光未发生碰撞的情况
+            else
+            {
+                // 没有命中也要画出激光，避免“点了没反应”
+                lr.enabled = true;
+                lr.positionCount = 2;
+                lr.SetPosition(0, fireP.position + offsetP);
+                lr.SetPosition(1, fireP.position + dir.normalized * rayMaxDis + offsetP);
+            }
         }
         else if (DemoInput.FireUp)
         {

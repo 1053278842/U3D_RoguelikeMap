@@ -804,7 +804,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   weapons:
-  - {fileID: 0}
+  - {fileID: 3911017837013127588}
   - {fileID: 3911017837013127586}
   - {fileID: 3911017837013127585}
   - {fileID: 3911017837013127584}
@@ -817,6 +817,12 @@ MonoBehaviour:
   - "\u5F39\u5E55"
   index: 0
   demoInterval: 1.8
+--- !u!1 &3911017837013127588 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3911017835681607930, guid: 5d70878337f416e498dcbf4ca15c2762,
+    type: 3}
+  m_PrefabInstance: {fileID: 3911017837013127581}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3988295213675883036
 PrefabInstance:
   m_ObjectHideFlags: 0

@@ -53,9 +53,27 @@ public class WeaponSwitcher : MonoBehaviour
     {
         if (weapons == null || weapons.Length == 0) return;
         index = Mathf.Clamp(i, 0, weapons.Length - 1);
+        // 切武器时清掉场景里所有瞄准/轨迹线，避免残留
+        foreach (var lr in FindObjectsOfType<LineRenderer>()) lr.enabled = false;
         for (int k = 0; k < weapons.Length; k++)
         {
-            if (weapons[k] != null) weapons[k].SetActive(k == index);
+            if (weapons[k] == null) continue;
+            if (k == index)
+            {
+                // 激活父级链，避免武器挂在被禁用的父节点下
+                Transform p = weapons[k].transform.parent;
+                while (p != null && p != transform)
+                {
+                    if (!p.gameObject.activeSelf) p.gameObject.SetActive(true);
+                    p = p.parent;
+                }
+            }
+            if (k != index)
+            {
+                // 收起非当前武器的线条/拖尾，避免残留
+                foreach (var lr in weapons[k].GetComponentsInChildren<LineRenderer>(true)) lr.enabled = false;
+            }
+            weapons[k].SetActive(k == index);
         }
     }
 

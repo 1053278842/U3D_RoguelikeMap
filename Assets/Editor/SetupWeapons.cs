@@ -18,11 +18,19 @@ public static class SetupWeapons
         }
 
         Transform t = player.transform;
-        GameObject axe = t.Find("weapon_axe") != null ? t.Find("weapon_axe").gameObject : null;
-        GameObject knife = t.Find("HandKnifePoint") != null ? t.Find("HandKnifePoint").gameObject : null;
-        GameObject wand = t.Find("Wand") != null ? t.Find("Wand").gameObject : null;
-        GameObject barrage = t.Find("弹幕") != null ? t.Find("弹幕").gameObject : null;
-        Transform gunP = t.Find("GunP");
+        GameObject FindDeep(string name)
+        {
+            foreach (var tr in t.GetComponentsInChildren<Transform>(true))
+            {
+                if (tr.name == name) return tr.gameObject;
+            }
+            return null;
+        }
+        GameObject axe = FindDeep("weapon_axe");
+        GameObject knife = FindDeep("HandKnifePoint");
+        GameObject wand = FindDeep("Wand");
+        GameObject barrage = FindDeep("弹幕");
+        Transform gunP = FindDeep("GunP") != null ? FindDeep("GunP").transform : null;
 
         GameObject ray = null;
         if (gunP != null)
