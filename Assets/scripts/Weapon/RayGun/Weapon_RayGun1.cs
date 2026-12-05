@@ -46,14 +46,14 @@ public class Weapon_RayGun1 : MonoBehaviour
 
     private void Attack()
     {
-        if (Input.GetMouseButton(0))
+        if (DemoInput.Fire)
         {
             //Tip:实现射线的抖动(所有点+随机偏移量)
             Vector3 offsetP = new Vector3(Random.Range(0, offsetShake),Random.Range(0, offsetShake/1.5f), 0);
             //Tip:元气骑士：接触点hitInfo.point生成爆炸
             //使用射线检测，射线检测碰撞点为终点
             //本身没有碰撞箱，不用担心碰撞到自身的问题
-            Vector3 dir = Camera.main.ScreenToWorldPoint(Input.mousePosition) - fireP.position;
+            Vector3 dir = DemoInput.MouseWorld(Camera.main) - fireP.position;
             RaycastHit2D hitInfo = Physics2D.Raycast(fireP.position, dir,rayMaxDis,layer);
             //不可穿透层：墙壁，敌人，障碍物，门
             if (hitInfo.collider!=null)
@@ -83,7 +83,7 @@ public class Weapon_RayGun1 : MonoBehaviour
             //注意！
             //这里默认一定会碰撞到物体！没有写激光未发生碰撞的情况
         }
-        else if (Input.GetMouseButtonUp(0))
+        else if (DemoInput.FireUp)
         {
             t = 0;
             lr.enabled = false;
@@ -119,7 +119,7 @@ public class Weapon_RayGun1 : MonoBehaviour
         //解决：原因是fie点确定旋转方向，自身旋转中心根据dir改变坐标，改变后fir的位置也会改变，发生重复运算
         //方法1：fir改为自身旋转中心及transform.缺点：枪械 旋转的中心应该是手柄处，不是枪口处，会造成瞄准偏移的问题。
         //方法2：将fir点改为瞄准点aim，aim平移靠近到旋转中心即可，即使鼠标靠近aim时发生的偏折也很小，无法肉眼标识。
-        Vector2 dir = Camera.main.ScreenToWorldPoint(Input.mousePosition) - AimP.position;//方向
+        Vector2 dir = DemoInput.MouseWorld(Camera.main) - AimP.position;//方向
         float rotZ = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;//Atan2通过正切返回弧度，Rad2Deg将弧度转化为角度;
         transform.rotation = Quaternion.Euler(0, 0, rotZ);
         //transform.right = dir.normalized;
@@ -133,7 +133,7 @@ public class Weapon_RayGun1 : MonoBehaviour
     //翻转武器原点坐标
     public void FlipParentPoint()
     {
-        Vector2 mouseP = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        Vector2 mouseP = DemoInput.MouseWorld(Camera.main);
         Vector2 selfP = PlayerP.position;
         if (selfP.x > mouseP.x)//鼠标在人物左边
         {

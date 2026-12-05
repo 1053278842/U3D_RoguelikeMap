@@ -25,3 +25,13 @@
 
 - GIF 由 `BuildCapture` 构建的版本运行 `-capture` 参数生成（40 帧，1280×720）。
 - Release 的 exe 用的是同一个构建，正常启动不会触发截图脚本。
+
+## 2026 补充：武器切换与弹幕按键
+
+原工程里 5 种武器都挂在玩家 Prefab 上，但没有切换逻辑，打包后只能看到默认状态。
+
+- 新增 `Assets/scripts/Weapon/WeaponSwitcher.cs`：数字键 `1`~`5` 选武器，`Tab` 循环，左上角显示当前武器名。
+- 新增 `Assets/scripts/Weapon/DemoInput.cs`：正常模式走真实鼠标；录制模式（`-capture`）自动开火并瞄准敌人，用于生成 GIF。
+- 武器脚本的鼠标输入改为走 `DemoInput`，正常玩法行为不变。
+- 新增 `Assets/Editor/SetupWeapons.cs`：把 `WeaponSwitcher` 挂到玩家、接好飞斧/手刀/法杖/激光枪/弹幕五个对象（激光枪从 `RayGun.prefab` 实例化）。
+- README 补充「武器切换」和「弹幕按键」两张表。

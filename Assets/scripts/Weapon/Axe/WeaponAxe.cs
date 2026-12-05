@@ -46,7 +46,7 @@ public class WeaponAxe : MonoBehaviour
     {
         SelfRotation();
         //投掷
-        if (Input.GetMouseButtonDown(0) && !isCanBack&&!isClick)
+        if (DemoInput.FireDown && !isCanBack&&!isClick)
         {
             ChangeTargetPoint();
             //锁定目标
@@ -59,7 +59,7 @@ public class WeaponAxe : MonoBehaviour
         }
         StopRotation();
         //召回
-        if (isCanBack&&Input.GetMouseButtonDown(0)&&!isBacked)
+        if (isCanBack&&DemoInput.FireDown&&!isBacked)
         {
             isBacked = true;
             startTime = Time.time;
@@ -120,7 +120,7 @@ public class WeaponAxe : MonoBehaviour
 
         isRotating = true;
         isClick = true;
-        targetPoint = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        targetPoint = DemoInput.MouseWorld(Camera.main);
         targetPoint.z = 0;
     }
     public void ThrowWeapon()

@@ -60,7 +60,7 @@ public class FloatingGun : MonoBehaviour
         {
             FillBullet();
         }
-        if (Input.GetMouseButtonDown(0) && bullets.Count != 0)
+        if (DemoInput.FireDown && bullets.Count != 0)
         {
             Fire();
            
@@ -100,7 +100,7 @@ public class FloatingGun : MonoBehaviour
     {
         //打出最近的一个元素
         float[] distances = new float[existBulletNum];
-        Vector2 mouseP = Camera.main.ScreenToWorldPoint(Input.mousePosition);
+        Vector2 mouseP = DemoInput.MouseWorld(Camera.main);
         for (int i = 0; i < bullets.Count; i++)
         {
             distances[i] = Vector2.Distance(bullets[i].position, mouseP);
@@ -115,7 +115,7 @@ public class FloatingGun : MonoBehaviour
             }
         }
         //打出时从list删去
-        bullets[index].GetComponent<GemBullet>().LeftHitAttack(Camera.main.ScreenToWorldPoint(Input.mousePosition));
+        bullets[index].GetComponent<GemBullet>().LeftHitAttack(DemoInput.MouseWorld(Camera.main));
         existBulletNum--;
         bullets[index].SetParent(null);//脱离父物体
         fbq.Enqueue(bullets[index].GetComponent<GemBullet>().target);

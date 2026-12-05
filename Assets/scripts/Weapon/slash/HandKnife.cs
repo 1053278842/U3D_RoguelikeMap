@@ -28,7 +28,7 @@ public class HandKnife : MonoBehaviour
         {
             canAttack = true;
         }
-        if (Input.GetMouseButtonDown(0))
+        if (DemoInput.FireDown)
         {
             if (canAttack)
             {
@@ -45,7 +45,7 @@ public class HandKnife : MonoBehaviour
 
     private void SelfRotation()
     {
-        Vector2 dir = Camera.main.ScreenToWorldPoint(Input.mousePosition) - transform.position;
+        Vector2 dir = DemoInput.MouseWorld(Camera.main) - transform.position;
         transform.right = dir.normalized;//dir一定是v2;
     }
     public void Attack()
